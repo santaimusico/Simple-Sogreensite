@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="SOGREENSITE - The Green Site to Start Learning. Explore digital creativity, AI technology, and practical knowledge.">
+
+<title>SOGREENSITE | Learn, Create & Grow</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #287a3d;
+  --dark: #14251a;
+  --cream: #f5f5ef;
+  --white: #fffefa;
+  --muted: #69756c;
+  --line: #dfe5dc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: #18241c;
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, calc(100% - 44px));
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245,245,239,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--green);
+}
+
+.logo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  color: #56645a;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+.menu {
+  display: none;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+/* HERO */
+
+.hero {
+  padding: 100px 0;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 84px);
+  margin: 20px 0;
+  letter-spacing: -3px;
+}
+
+h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--green);
+}
+
+.btn-primary {
+  background: var(--green);
+  color: white;
+}
+
+.btn-secondary {
+  color: var(--green);
+}
+
+.btn:hover {
+  opacity: .85;
+}
+
+/* LOGO DISPLAY */
+
+.hero-image {
+  background: linear-gradient(145deg,#e8f1e4,#c6dfbf);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.hero-image::before {
+  content: "";
+  position: absolute;
+  width: 85%;
+  aspect-ratio: 1;
+  border: 1px solid #287a3d44;
+  border-radius: 50%;
+}
+
+.hero-image img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  position: relative;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 85px 0;
+}
+
+.light {
+  background: var(--white);
+}
+
+.section-title {
+  font-size: clamp(36px, 4vw, 52px);
+  margin: 10px 0 25px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  gap: 75px;
+}
+
+.about-mark {
+  font-size: 85px;
+  font-family: "Playfair Display", serif;
+  color: var(--green);
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.value {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.value strong {
+  display: block;
+  font-family: "Playfair Display", serif;
+}
+
+/* EXPLORE */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 28px;
+  min-height: 245px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--green);
+}
+
+.card-number {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.card h3 {
+  font-size: 25px;
+  margin-top: 28px;
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* VISION */
+
+.vision {
+  background: var(--dark);
+  color: white;
+}
+
+.vision .eyebrow {
+  color: #a5d39a;
+}
+
+.vision p {
+  max-width: 680px;
+  color: #cbd9ce;
+}
+
+.vision .btn {
+  margin-top: 20px;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+.contact-panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 28px;
+}
+
+.contact-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.contact-row:last-child {
+  border: none;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+footer .container {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    padding: 20px;
+    flex-direction: column;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 0;
+  }
+
+  .hero-image {
+    max-width: 360px;
+    margin: auto;
+    width: 100%;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .cards,
+  .values {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  footer .container {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+
+<a href="#home" class="logo">
+<img src="assets/sogreensite-logo.webp" alt="SOGREENSITE Logo">
+SOGREENSITE
+</a>
+
+<button class="menu"
+onclick="document.querySelector('.nav-links').classList.toggle('open')">
+Menu
+</button>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#explore">Explore</a>
+<a href="#vision">Our Vision</a>
+<a href="#contact">Contact</a>
+</div>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="container hero" id="home">
+
+<div>
+<div class="eyebrow">Learn · Create · Grow</div>
+
+<h1>
+A greener way<br>
+to <span>learn and create.</span>
+</h1>
+
+<p>
+SOGREENSITE is a digital space for curious minds.
+Discover practical knowledge, explore creative technology,
+and turn simple ideas into meaningful projects.
+</p>
+
+<div class="buttons">
+<a href="#explore" class="btn btn-primary">
+Explore SOGREENSITE
+</a>
+
+<a href="#about" class="btn btn-secondary">
+Our Story
+</a>
+</div>
+</div>
+
+<div class="hero-image">
+<img src="assets/sogreensite-logo.webp"
+alt="SOGREENSITE official logo">
+</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section class="light" id="about">
+
+<div class="container about-grid">
+
+<div>
+<div class="eyebrow">The idea behind the name</div>
+<div class="about-mark">Grow.</div>
+</div>
+
+<div>
+<p class="muted">
+We believe learning should feel accessible,
+practical, and inspiring. You do not need to know
+everything before you begin. You only need curiosity
+and the willingness to take the first step.
+</p>
+
+<p class="muted">
+SOGREENSITE brings learning and creativity together
+in one welcoming digital space. Our goal is to make
+useful ideas easier to understand and easier to put
+into practice.
+</p>
+
+<div class="values">
+
+<div class="value">
+<strong>Accessible Learning</strong>
+<span class="muted">Knowledge for curious beginners.</span>
+</div>
+
+<div class="value">
+<strong>Creative Thinking</strong>
+<span class="muted">Ideas become real projects.</span>
+</div>
+
+<div class="value">
+<strong>Positive Impact</strong>
+<span class="muted">Grow with purpose and care.</span>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- EXPLORE -->
+
+<section id="explore">
+
+<div class="container">
+
+<div class="section-heading">
+<div>
+<div class="eyebrow">Discover what you can do</div>
+<h2 class="section-title">Explore & Learn</h2>
+</div>
+
+<p class="muted">
+A starting point for practical skills,
+digital creativity, and fresh perspectives.
+</p>
+</div>
+
+<div class="cards">
+
+<article class="card">
+<div class="card-number">01 / DIGITAL</div>
+<h3>Digital Skills</h3>
+<p>
+Explore websites, online tools, technology basics,
+and useful skills for a changing digital world.
+</p>
+</article>
+
+<article class="card">
+<div class="card-number">02 / AI & CREATION</div>
+<h3>AI Content Creation</h3>
+<p>
+Learn how creative tools can help you develop ideas,
+make content, and bring projects to life.
+</p>
+</article>
+
+<article class="card">
+<div class="card-number">03 / KNOWLEDGE</div>
+<h3>Simple Learning</h3>
+<p>
+Understand useful topics through clear explanations,
+approachable guides, and practical examples.
+</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- VISION -->
+
+<section class="vision" id="vision">
+
+<div class="container">
+
+<div class="eyebrow">Our Vision</div>
+
+<h2 class="section-title">
+Start small. Stay curious. Keep growing.
+</h2>
+
+<p>
+SOGREENSITE is built around a simple belief:
+learning should never feel out of reach.
+Whether you are exploring a new skill,
+experimenting with AI, or starting your first
+digital project, every step forward matters.
+</p>
+
+<a href="#contact" class="btn">
+Connect With Us
+</a>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container contact-grid">
+
+<div>
+<div class="eyebrow">Let's Connect</div>
+
+<h2 class="section-title">
+Have an idea?<br>
+Let's grow it.
+</h2>
+
+<p class="muted">
+We welcome conversations, collaborations,
+learning ideas, and creative projects.
+Get in touch and let's explore what we can
+make possible.
+</p>
+</div>
+
+<div class="contact-panel">
+
+<div class="contact-row">
+<strong>Email</strong>
+<a href="mailto:me@tarmizi-m.com">
+me@tarmizi-m.com
+</a>
+</div>
+
+<div class="contact-row">
+<strong>Website</strong>
+<span>sogreen.site</span>
+</div>
+
+<div class="contact-row">
+<strong>Supported By</strong>
+<a href="https://harimasada.org" target="_blank">
+HARIMASADA ↗
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<span>© <span id="year"></span> SOGREENSITE. All rights reserved.</span>
+<span>The Green Site to Start Learning.</span>
+</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+</script>
+
+</body>
+</html>
